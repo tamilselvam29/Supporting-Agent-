@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login + Chatbot Prototype</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #1f2937;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 1000;
+      font-weight: 500;
+    }
+
+    /* Chatbot section */
+    .chat-container {
+      width: 100%;
+      height: 100vh;
+      display: none; /* Hidden until login success */
+      background: #f3f4f6;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    iframe {
+      width: 90%;
+      height: 90%;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .logout-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .logout-btn:hover {
+      background: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Section -->
+  <div id="loginSection" class="container">
+    <h1>👋 Welcome!</h1>
+    <p>Please enter your credentials to continue</p>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" class="form-control" placeholder="Enter your email">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" class="form-control" placeholder="Enter your password">
+    </div>
+
+    <button class="btn" onclick="handleLogin()">Login</button>
+  </div>
+
+  <!-- Chatbot Section -->
+  <div id="chatSection" class="chat-container">
+    <iframe src="https://share.chatling.ai/s/dNYxAPu42BDWhD9" title="Chatbot"></iframe>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    function showNotification(message, success = true) {
+      const existing = document.querySelector('.notification');
+      if (existing) existing.remove();
+
+      const notification = document.createElement('div');
+      notification.className = 'notification';
+      notification.style.background = success ? '#10b981' : '#ef4444';
+      notification.textContent = message;
+      document.body.appendChild(notification);
+
+      setTimeout(() => notification.remove(), 2000);
+    }
+
+    function handleLogin() {
+      const password = document.getElementById('password').value.trim();
+
+      const validPassword = "29.04.2005"; // ✅ Your API key as password
+
+      if (password === validPassword) {
+        showNotification("✅ Login Successful!", true);
+        setTimeout(() => {
+          document.getElementById("loginSection").style.display = "none";
+          document.getElementById("chatSection").style.display = "flex";
+        }, 1500);
+      } else {
+        showNotification("❌ Invalid Password", false);
+      }
+    }
+
+    function logout() {
+      document.getElementById("chatSection").style.display = "none";
+      document.getElementById("loginSection").style.display = "block";
+      document.getElementById("password").value = "";
+    }
+  </script>
+</body>
+</html>
